@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Promotion Website</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Back to Top Button -->
+    <button id="backToTop" class="back-to-top">↑</button>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <img src="lnc-Logo.png" alt="Team Logo" class="logo-image">
+            <div class="team-name">JellyMan</div>
+        </div>
+        <div class="nav-right">
+            <a href="#home" class="nav-link">Home Page</a>
+            <a href="#overview" class="nav-link">Overview</a>
+            <a href="#product" class="nav-link">Product Introduction</a>
+            <a href="#about" class="nav-link">About Us</a>
+            <a href="#contact" class="nav-link">Contact Us</a>
+        </div>
+    </nav>
+
+    <!-- Hero Banner Section -->
+    <section id="home" class="hero-banner">
+        <div class="hero-left">
+            <!-- Video Element - Replace with your local video file -->
+            <!-- Enhanced autoplay attributes for better browser compatibility -->
+            <video class="hero-video" controls autoplay loop muted playsinline preload="auto" autoplay="autoplay">
+                <!-- Replace "your-video-file.mp4" with the name of your local video file -->
+                <!-- Added both MP4 and QuickTime formats for compatibility -->
+                <source src="project_cover_final.mp4" type="video/mp4">
+                <source src="project_cover_final.mp4" type="video/quicktime">
+                Your browser does not support the video tag.
+            </video>
+        </div>
+        <div class="hero-right">
+            <h1 class="hero-title">Handheld structured-light 3D scanner and intelligent maintenance decision-making system</h1>
+            <p class="hero-subtitle">Tools for Aviation Maintenance Cost Optimization and Technological Refined Upgrading</p>
+        </div>
+    </section>
+
+    <!-- Overview Section -->
+    <section id="overview" class="overview-section">
+        <h2 class="section-title">Overview</h2>
+        <div class="overview-container">
+            <div class="overview-text">
+                <p>
+                    <strong>Core Functions:</strong><br>
+                    • Rapid, high-precision 3D data capture for aircraft surface damage<br>
+                    • Automatic matching against the Aircraft Structure Repair Manual (SRM) standards<br>
+                    • Intelligent generation of inspection reports and maintenance decision plans<br><br>
+                    
+                    <strong>System Composition:</strong><br>
+                    • Hardware: Portable handheld scanning device integrating a structured-light projector, industrial cameras, and a computing module<br><br>
+                    
+                    <strong>Value Proposition:</strong><br>
+                    • Significantly reduces AOG time, lowers maintenance costs, and enhances inspection standardization and accuracy
+                </p>
+            </div>
+            <div class="overview-image">
+                <img src="Overview.jpg" alt="Overview Image" class="overview-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- Product Introduction Section -->
+    <section id="product" class="product-section">
+        <h2 class="section-title">Product Introduction</h2>
+        
+        <!-- Hardware Part -->
+        <div class="product-subsection">
+            <h3 class="subsection-title">Hardware Part</h3>
+            <!-- Text Area (Minimum 300px height) -->
+            <div class="product-text-area">
+                <p class="product-text">
+                    Our device uses structured-light 3D scanning as the core physical technology to capture 
+                    the shape of the airframe surface damage in a fast and accurate way. The system works 
+                    through three main steps: projection, imaging, and geometric calculation. The projector 
+                    sends patterned light onto the aircraft surface. The stripes will be deformed in different 
+                    regions because the surface height and shape will be changed by the damage. Next, 
+                    high-resolution cameras will capture these patterns at the same time and send the images 
+                    to the scanning module. Based on the calibrated geometry between the camera and the projector, 
+                    the system applies simple triangulation to turn the pattern changes into depth data and create 
+                    a dense point cloud. Then, the point clouds are organized into structured data packets and 
+                    handed over to the software for further analysis.
+                </p>
+            </div>
+            <!-- Staggered Image Layout -->
+            <div class="hardware-image-container">
+                <div class="hardware-image-left">
+                    <img src="product-image.png" alt="Hardware Image 1" class="hardware-img" style="aspect-ratio: 4/3;">
+                    <p class="image-description">Hardware appearance</p>
+                </div>
+                <div class="hardware-image-right">
+                    <img src="hardware-2.jpg" alt="Hardware Image 2" class="hardware-img" style="aspect-ratio: 3/4;">
+                </div>
+            </div>
+        </div>
+
+        <!-- Software Part -->
+        <div class="product-subsection">
+            <h3 class="subsection-title">Software Part</h3>
+            <!-- Text Area (Minimum 300px height) -->
+            <div class="product-text-area">
+                <p class="product-text">
+                    For our software part, the overall running process is clear: for starters, the depth and 
+                    length of the airliner's skin dents are collected through the 3D scanner that had mentioned. 
+                    After an overall verification, the data is structuredly stored and a form is generated; 
+                    secondly, the AI determination engine loads the preset threshold rules, reads the data to 
+                    complete the rule matching. If the matching is successful, the aviation maintenance manual 
+                    is associated to generate a maintenance plan containing codes and task lists, supporting 
+                    dynamic adjustment of parameters. Finally, based on the plan, the maintenance work card 
+                    including working hours and consumables is generated, and the work card and maintenance 
+                    report are output.
+                </p>
+            </div>
+            <!-- Image Layout: Side by Side -->
+            <div class="software-image-container">
+                <!-- Process Diagram (Vertical) -->
+                <div class="process-diagram-container">
+                    <img src="process-diagram-En.png" alt="Software Process Diagram" class="process-img">
+                </div>
+                <!-- UML Diagram -->
+                <div class="uml-diagram-container">
+                    <img src="UML- En.png" alt="Software UML Diagram" class="uml-img">
+                </div>
+            </div>
+        </div>
+
+        <!-- Business Analysis Part -->
+        <div class="product-subsection">
+            <h3 class="subsection-title">Business Analysis</h3>
+            <div class="business-container">
+                <!-- Text Area (70% width) -->
+                <div class="business-text-area">
+                    <p class="business-text">
+                        <strong>Pricing Strategy:</strong><br>
+                        Standard: RMB 298,000 | Pro: RMB 398,000<br><br>
+                        <strong>Product Positioning:</strong><br>
+                        A high-precision aviation inspection system for exterior deformations, defects, and assembly accuracy. With automated maintenance reporting, it aims for domestic monopoly in aviation NDT, competing against global, domestic, and cross-industry solutions (drones, AI, ultrasonic, manual).<br><br>
+                        <strong>Core Advantages:</strong><br>
+                        • Micro-issue detection<br>
+                        • Digital 3D modeling & analysis<br>
+                        • AI-powered defect detection & repair guidance<br>
+                        • Cost-effective integrated solutions<br><br>
+                        <strong>Funding Sources:</strong><br>
+                        • Ministry of Industry and Information Technology grant up to RMB 20 million<br>
+                        • 20-30% first-set rebate<br>
+                        • Commercial Aircraft Corporation of China data joint venture at RMB 1 per record
+                    </p>
+                </div>
+                <!-- Image Area (30% width) -->
+                <div class="business-image-area">
+                    <div class="business-image-grid">
+                        <div class="business-image-item">
+                            <img src="business-1.jpg" alt="Business Analysis Image 1" class="business-img">
+                            <p class="image-description">Cash Flow Diagram</p>
+                        </div>
+                        <div class="business-image-item">
+                            <img src="business-2.jpg" alt="Business Analysis Image 2" class="business-img">
+                            <p class="image-description">Funding Resource Diagram</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us Section -->
+    <section id="about" class="about-section">
+        <div class="about-left">
+            <div class="slogan-container">
+                <h2 class="team-slogan">The most accurate report！The fastest maintenance！</h2>
+            </div>
+            <div class="team-story">
+                <h3 class="story-title">Our Story</h3>
+                <p class="story-content">
+                    Our five-member team was formed based on a shared passion for aviation technology innovation. 
+                    The team leader is responsible for overall planning and task coordination; two technical 
+                    members jointly focus on 3D scanning hardware and algorithm development, possessing 
+                    comprehensive aviation knowledge and relevant technical resources; two business analysis 
+                    members are in charge of market research, competitive product analysis, and business model 
+                    design, excelling in data analysis and market research. The core motivation behind our 
+                    innovation stems from a profound resonance in the aviation maintenance field: the high 
+                    cost of AOG time and the traditional manual inspection model present vast room for 
+                    technical improvement. Through continuous industry interviews and literature review, we 
+                    have accumulated valuable vertical domain insights. We own strong interdisciplinary 
+                    integration capability and rapid execution and commit to developing a practical product 
+                    that truly aligns with the realities of aircraft maintenance.
+                </p>
+            </div>
+        </div>
+        <div class="about-right">
+            <div class="carousel-container">
+                <div class="carousel">
+                    <div class="carousel-slide active">
+                        <img src="team-image1.jpg" alt="Team Photo 1" class="carousel-img">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="team-image2.jpg" alt="Team Photo 2" class="carousel-img">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="team-image3.jpg" alt="Team Photo 3" class="carousel-img">
+                    </div>
+                    <div class="carousel-slide">
+                        <img src="team- image4.jpg" alt="Team Photo 4" class="carousel-img">
+                    </div>
+                </div>
+                <div class="carousel-controls">
+                    <button class="carousel-btn prev-btn">←</button>
+                    <button class="carousel-btn next-btn">→</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Us Section -->
+    <section id="contact" class="contact-section">
+        <div class="contact-content">
+            <h2 class="section-title">Get in Touch</h2>
+            <p class="contact-text">Interested in learning more about our project?</p>
+            <div class="contact-info">
+                <p><strong>Phone:</strong> 13810043657</p>
+                <p><strong>Email:</strong> schneider-plume@outlook.com</p>
+            </div>
+            <div class="wechat-qr">
+                <img src="wechat.jpg" alt="WeChat QR Code" class="wechat-image">
+                <p class="qr-label">WeChat QR Code</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

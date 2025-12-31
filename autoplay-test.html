@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Autoplay Test</title>
+    <style>
+        body {
+            background-color: #130A23;
+            color: #E0E0E0;
+            font-family: 'Microsoft YaHei', sans-serif;
+            padding: 20px;
+        }
+        .test-section {
+            margin-bottom: 40px;
+            border: 1px solid #B788B8;
+            border-radius: 20px;
+            padding: 20px;
+        }
+        video {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border-radius: 20px;
+        }
+        h1, h2 {
+            color: #CB8AFA;
+        }
+        .note {
+            background-color: rgba(183, 136, 184, 0.1);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Video Autoplay Test</h1>
+    
+    <div class="test-section">
+        <h2>Current Implementation</h2>
+        <!-- Same implementation as the main page -->
+        <video class="hero-video" controls autoplay loop muted playsinline preload="auto" autoplay="autoplay">
+            <source src="project_cover.mp4" type="video/mp4">
+            <source src="project_cover.mp4" type="video/quicktime">
+            Your browser does not support the video tag.
+        </video>
+        
+        <div class="note">
+            <h3>Browser Autoplay Policy Notes:</h3>
+            <ul>
+                <li>Video must be muted for autoplay to work in most browsers</li>
+                <li>Some browsers may require user interaction first</li>
+                <li>Clearing browser cache can sometimes resolve autoplay issues</li>
+                <li>Private/incognito modes may have stricter autoplay policies</li>
+            </ul>
+        </div>
+    </div>
+    
+    <div class="test-section">
+        <h2>Direct Play Test</h2>
+        <button onclick="playVideoDirectly()">Play Video Directly</button>
+        <video id="directTestVideo" class="hero-video" controls loop muted playsinline preload="auto">
+            <source src="project_cover.mp4" type="video/mp4">
+            <source src="project_cover.mp4" type="video/quicktime">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    
+    <script>
+        // Test direct video play
+        function playVideoDirectly() {
+            const video = document.getElementById('directTestVideo');
+            video.play().then(() => {
+                console.log('Direct play successful');
+            }).catch(error => {
+                console.error('Direct play failed:', error);
+                alert('Video play failed: ' + error.message);
+            });
+        }
+        
+        // Test autoplay on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            console.log('Page loaded, attempting autoplay...');
+            
+            const mainVideo = document.querySelector('.hero-video');
+            mainVideo.play().then(() => {
+                console.log('Autoplay successful!');
+            }).catch(error => {
+                console.error('Autoplay failed:', error);
+                console.log('Trying fallback methods...');
+                
+                // Fallback 1: Play on any user interaction
+                document.addEventListener('click', () => {
+                    mainVideo.play().then(() => {
+                        console.log('Fallback play on click successful');
+                    }).catch(err => {
+                        console.error('Fallback play on click failed:', err);
+                    });
+                }, { once: true });
+                
+                // Fallback 2: Play when video becomes visible
+                const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            mainVideo.play().then(() => {
+                                console.log('Fallback play on visibility successful');
+                            }).catch(err => {
+                                console.error('Fallback play on visibility failed:', err);
+                            });
+                            observer.unobserve(mainVideo);
+                        }
+                    });
+                });
+                
+                observer.observe(mainVideo);
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simple Video Test</title>
+    <style>
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #130A23;
+            color: #fff;
+        }
+        video {
+            width: 80%;
+            max-width: 800px;
+            height: auto;
+            border: 2px solid #B788B8;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div>
+        <h1>Simple Video Test</h1>
+        <video controls autoplay muted playsinline>
+            <source src="project_cover_final.mp4" type="video/quicktime">
+            <source src="project_cover_final.mp4" type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <p>If video doesn't autoplay, try clicking the play button.</p>
+    </div>
+</body>
+</html>

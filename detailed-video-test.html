@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detailed Video Test</title>
+    <style>
+        body {
+            background-color: #130A23;
+            color: #fff;
+            font-family: 'Microsoft YaHei', sans-serif;
+            padding: 20px;
+        }
+        video {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border: 2px solid #B788B8;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto;
+        }
+        .debug-info {
+            background-color: rgba(0, 0, 0, 0.5);
+            padding: 15px;
+            margin-top: 20px;
+            border-radius: 8px;
+            font-family: monospace;
+            white-space: pre-wrap;
+        }
+        .control-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin: 20px 0;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #B788B8;
+            color: #130A23;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background-color: #CB8AFA;
+        }
+    </style>
+</head>
+<body>
+    <h1>Detailed Video Playback Test</h1>
+    <div class="control-buttons">
+        <button id="playBtn">Play Video</button>
+        <button id="resetBtn">Reset Video</button>
+        <button id="loadBtn">Reload Video</button>
+    </div>
+    
+    <video id="testVideo" controls autoplay muted playsinline>
+        <source src="project_cover_final.mp4" type="video/quicktime">
+        <source src="project_cover_final.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+    
+    <div class="debug-info">
+        <h3>Debug Information:</h3>
+        <div id="debugOutput">Loading...</div>
+    </div>
+
+    <script>
+        const video = document.getElementById('testVideo');
+        const debugOutput = document.getElementById('debugOutput');
+        const playBtn = document.getElementById('playBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const loadBtn = document.getElementById('loadBtn');
+
+        // Log all video events
+        const events = [
+            'loadstart', 'progress', 'suspend', 'abort', 'error', 
+            'emptied', 'stalled', 'loadedmetadata', 'loadeddata', 
+            'canplay', 'canplaythrough', 'playing', 'waiting', 
+            'seeking', 'seeked', 'ended', 'durationchange', 
+            'timeupdate', 'play', 'pause', 'ratechange', 
+            'volumechange', 'resize'
+        ];
+
+        let logs = [];
+        const log = (message) => {
+            const time = new Date().toLocaleTimeString();
+            logs.push(`[${time}] ${message}`);
+            debugOutput.textContent = logs.join('\n');
+            debugOutput.scrollTop = debugOutput.scrollHeight;
+        };
+
+        events.forEach(event => {
+            video.addEventListener(event, (e) => {
+                log(`EVENT: ${event}`);
+                if (event === 'error') {
+                    log(`ERROR CODE: ${video.error.code}`);
+                    log(`ERROR MESSAGE: ${video.error.message}`);
+                }
+            });
+        });
+
+        // Additional video properties logging
+        const logVideoProperties = () => {
+            log('=== VIDEO PROPERTIES ===');
+            log(`Current Source: ${video.currentSrc}`);
+            log(`Current Time: ${video.currentTime}`);
+            log(`Duration: ${video.duration}`);
+            log(`Paused: ${video.paused}`);
+            log(`Ended: ${video.ended}`);
+            log(`Muted: ${video.muted}`);
+            log(`Volume: ${video.volume}`);
+            log(`Ready State: ${video.readyState}`);
+            log(`Network State: ${video.networkState}`);
+            log(`Error: ${video.error ? video.error.code : 'null'}`);
+            log('========================');
+        };
+
+        // Initialize
+        window.addEventListener('DOMContentLoaded', () => {
+            log('Page loaded - DOMContentLoaded');
+            logVideoProperties();
+        });
+
+        // Control buttons
+        playBtn.addEventListener('click', () => {
+            log('Trying to play video...');
+            video.play()
+                .then(() => log('✓ Video started playing successfully'))
+                .catch(err => {
+                    log(`✗ Play failed: ${err.name}: ${err.message}`);
+                    logVideoProperties();
+                });
+        });
+
+        resetBtn.addEventListener('click', () => {
+            log('Resetting video...');
+            video.pause();
+            video.currentTime = 0;
+            log('Video reset to beginning');
+            logVideoProperties();
+        });
+
+        loadBtn.addEventListener('click', () => {
+            log('Reloading video element...');
+            const newVideo = document.createElement('video');
+            newVideo.id = 'testVideo';
+            newVideo.controls = true;
+            newVideo.autoplay = true;
+            newVideo.muted = true;
+            newVideo.playsinline = true;
+            
+            const source1 = document.createElement('source');
+            source1.src = 'project_cover_final.mp4';
+            source1.type = 'video/quicktime';
+            
+            const source2 = document.createElement('source');
+            source2.src = 'project_cover_final.mp4';
+            source2.type = 'video/mp4';
+            
+            newVideo.appendChild(source1);
+            newVideo.appendChild(source2);
+            
+            video.parentNode.replaceChild(newVideo, video);
+            
+            // Reattach event listeners
+            const oldVideo = document.getElementById('testVideo');
+            events.forEach(event => {
+                oldVideo.addEventListener(event, (e) => {
+                    log(`EVENT: ${event}`);
+                    if (event === 'error') {
+                        log(`ERROR CODE: ${oldVideo.error.code}`);
+                        log(`ERROR MESSAGE: ${oldVideo.error.message}`);
+                    }
+                });
+            });
+            
+            log('Video element reloaded');
+        });
+
+        // Periodically log properties
+        setInterval(() => {
+            if (video.readyState > 1) {
+                logVideoProperties();
+            }
+        }, 5000);
+    </script>
+</body>
+</html>

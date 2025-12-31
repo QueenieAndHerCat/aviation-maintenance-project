@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Test</title>
+    <style>
+        body {
+            background-color: #130A23;
+            color: #E0E0E0;
+            font-family: 'Microsoft YaHei', sans-serif;
+            padding: 20px;
+        }
+        .test-section {
+            margin-bottom: 40px;
+        }
+        video {
+            width: 100%;
+            max-width: 800px;
+            height: auto;
+            border-radius: 20px;
+        }
+    </style>
+</head>
+<body>
+    <h1>Video Playback Test</h1>
+    
+    <div class="test-section">
+        <h2>Test 1: Original File (MP4 extension, QuickTime format)</h2>
+        <video controls autoplay loop muted playsinline>
+            <source src="project_cover.mp4" type="video/mp4">
+            <source src="project_cover.mp4" type="video/quicktime">
+            Your browser does not support the video tag.
+        </video>
+    </div>
+    
+    <div class="test-section">
+        <h2>Test 2: Direct Playback</h2>
+        <a href="project_cover.mp4" target="_blank">Click here to open video directly</a>
+    </div>
+</body>
+</html>
